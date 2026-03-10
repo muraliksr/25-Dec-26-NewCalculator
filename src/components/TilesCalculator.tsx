@@ -6,7 +6,7 @@ type Mode = "ratio" | "fit";
 type Unit = "inches" | "feet";
 
 const TilesCalculator = () => {
-  const [mode, setMode] = useState<Mode>("ratio");
+  const [mode, setMode] = useState<Mode>("fit");
   const [unit, setUnit] = useState<Unit>("inches");
 
   // Room
@@ -20,6 +20,7 @@ const TilesCalculator = () => {
   // Rate
   const [ratePerFeet, setRatePerFeet] = useState("");
   const [ratePerPiece, setRatePerPiece] = useState("");
+  const [piecesPerBox, setPiecesPerBox] = useState("");
 
   // Result
   const [result, setResult] = useState<Record<string, string> | null>(null);
@@ -53,11 +54,13 @@ const TilesCalculator = () => {
       const tilesNeeded = Math.ceil(areaSqFt / tileArea);
       const rate = parseFloat(ratePerPiece) || 0;
       const totalCost = tilesNeeded * rate;
+      const ppb = parseInt(piecesPerBox) || 1;
+      const boxesNeeded = Math.ceil(tilesNeeded / ppb);
       setResult({
         "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
         "Tile Area": `${tileArea.toFixed(4)} sq.ft`,
         "Tiles Needed": `${tilesNeeded} pieces`,
-        "Boxes (8 pcs/box)": `${Math.ceil(tilesNeeded / 8)} boxes`,
+        "Boxes Needed": `${boxesNeeded} boxes (${ppb} pcs/box)`,
         "Rate / piece": `₹${rate.toFixed(2)}`,
         "Total Cost": `₹${totalCost.toFixed(2)}`,
       });
@@ -71,6 +74,7 @@ const TilesCalculator = () => {
     setTileWidth("");
     setRatePerFeet("");
     setRatePerPiece("");
+    setPiecesPerBox("");
     setResult(null);
   };
 
@@ -89,17 +93,6 @@ const TilesCalculator = () => {
         {/* Mode Toggle */}
         <div className="grid grid-cols-2 gap-2 bg-card rounded-xl p-1.5 shadow-sm border border-border">
           <button
-            onClick={() => { setMode("ratio"); setResult(null); }}
-            className={`py-2.5 rounded-lg text-sm font-semibold transition-all ${
-              mode === "ratio"
-                ? "bg-primary text-primary-foreground shadow-md"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Ruler size={16} className="inline mr-1.5 -mt-0.5" />
-            Ratio Build Measure
-          </button>
-          <button
             onClick={() => { setMode("fit"); setResult(null); }}
             className={`py-2.5 rounded-lg text-sm font-semibold transition-all ${
               mode === "fit"
@@ -109,6 +102,17 @@ const TilesCalculator = () => {
           >
             <Grid3X3 size={16} className="inline mr-1.5 -mt-0.5" />
             Tile Fit Measure
+          </button>
+          <button
+            onClick={() => { setMode("ratio"); setResult(null); }}
+            className={`py-2.5 rounded-lg text-sm font-semibold transition-all ${
+              mode === "ratio"
+                ? "bg-primary text-primary-foreground shadow-md"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Ruler size={16} className="inline mr-1.5 -mt-0.5" />
+            Ratio Build Measure
           </button>
         </div>
 
@@ -207,15 +211,27 @@ const TilesCalculator = () => {
               />
             </div>
           ) : (
-            <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Rate per piece (₹)</label>
-              <input
-                type="number"
-                value={ratePerPiece}
-                onChange={(e) => setRatePerPiece(e.target.value)}
-                placeholder="0"
-                className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-              />
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs text-muted-foreground mb-1 block">Rate per piece (₹)</label>
+                <input
+                  type="number"
+                  value={ratePerPiece}
+                  onChange={(e) => setRatePerPiece(e.target.value)}
+                  placeholder="0"
+                  className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-muted-foreground mb-1 block">Pieces per box</label>
+                <input
+                  type="number"
+                  value={piecesPerBox}
+                  onChange={(e) => setPiecesPerBox(e.target.value)}
+                  placeholder="0"
+                  className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+              </div>
             </div>
           )}
         </section>
