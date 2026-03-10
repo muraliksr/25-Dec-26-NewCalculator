@@ -20,6 +20,7 @@ const TilesCalculator = () => {
   // Rate
   const [ratePerFeet, setRatePerFeet] = useState("");
   const [ratePerPiece, setRatePerPiece] = useState("");
+  const [piecesPerBox, setPiecesPerBox] = useState("");
 
   // Result
   const [result, setResult] = useState<Record<string, string> | null>(null);
