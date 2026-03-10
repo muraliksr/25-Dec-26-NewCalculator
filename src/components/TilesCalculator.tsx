@@ -57,13 +57,13 @@ const TilesCalculator = () => {
         });
       }
     } else {
+    } else {
       const rH = parseFloat(roomHeight);
       const rW = parseFloat(roomWidth);
       if (!rH || !rW) return;
       const roomHFt = toFeet(rH);
       const roomWFt = toFeet(rW);
       const areaSqFt = roomHFt * roomWFt;
-    } else {
       const tL = parseFloat(tileLength);
       const tW = parseFloat(tileWidth);
       if (!tL || !tW) return;
