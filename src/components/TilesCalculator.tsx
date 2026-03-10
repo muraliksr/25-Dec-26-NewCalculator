@@ -54,11 +54,13 @@ const TilesCalculator = () => {
       const tilesNeeded = Math.ceil(areaSqFt / tileArea);
       const rate = parseFloat(ratePerPiece) || 0;
       const totalCost = tilesNeeded * rate;
+      const ppb = parseInt(piecesPerBox) || 1;
+      const boxesNeeded = Math.ceil(tilesNeeded / ppb);
       setResult({
         "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
         "Tile Area": `${tileArea.toFixed(4)} sq.ft`,
         "Tiles Needed": `${tilesNeeded} pieces`,
-        "Boxes (8 pcs/box)": `${Math.ceil(tilesNeeded / 8)} boxes`,
+        "Boxes Needed": `${boxesNeeded} boxes (${ppb} pcs/box)`,
         "Rate / piece": `₹${rate.toFixed(2)}`,
         "Total Cost": `₹${totalCost.toFixed(2)}`,
       });
