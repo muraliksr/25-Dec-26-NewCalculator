@@ -93,6 +93,7 @@ const TilesCalculator = () => {
     setRatePerFeet("");
     setRatePerPiece("");
     setPiecesPerBox("");
+    setTotalFeetDirect("");
     setResult(null);
   };
 
