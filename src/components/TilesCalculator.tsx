@@ -219,15 +219,27 @@ const TilesCalculator = () => {
         <section className="bg-card rounded-xl p-4 shadow-sm border border-border space-y-3">
           <h2 className="text-sm font-bold text-foreground uppercase tracking-wide">Rate</h2>
           {mode === "ratio" ? (
-            <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Rate per sq.ft (₹)</label>
-              <input
-                type="number"
-                value={ratePerFeet}
-                onChange={(e) => setRatePerFeet(e.target.value)}
-                placeholder="0"
-                className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-              />
+            <div className="space-y-3">
+              <div>
+                <label className="text-xs text-muted-foreground mb-1 block">Total Feet (direct)</label>
+                <input
+                  type="number"
+                  value={totalFeetDirect}
+                  onChange={(e) => setTotalFeetDirect(e.target.value)}
+                  placeholder="e.g. 200"
+                  className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-muted-foreground mb-1 block">Rate per sq.ft (₹)</label>
+                <input
+                  type="number"
+                  value={ratePerFeet}
+                  onChange={(e) => setRatePerFeet(e.target.value)}
+                  placeholder="0"
+                  className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+              </div>
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3">
