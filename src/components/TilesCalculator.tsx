@@ -5,11 +5,13 @@ import { RotateCcw, Calculator, MessageCircle, Mail, MapPin, Ruler, Grid3X3 } fr
 type Mode = "ratio" | "fit";
 type Unit = "inches" | "feet";
 type TileUnit = "inches" | "feet";
+type RateType = "perPiece" | "perSqFt";
 
 const TilesCalculator = () => {
   const [mode, setMode] = useState<Mode>("fit");
   const [unit, setUnit] = useState<Unit>("inches");
   const [tileUnit, setTileUnit] = useState<TileUnit>("inches");
+  const [fitRateType, setFitRateType] = useState<RateType>("perPiece");
 
   // Room
   const [roomHeight, setRoomHeight] = useState("");
@@ -56,59 +58,77 @@ const TilesCalculator = () => {
         const areaSqFt = roomHFt * roomWFt;
         const totalCost = areaSqFt * rate;
         setResult({
-          "Room Height": `${rH} ${unit} (${roomHFt.toFixed(2)} ft)`,
+          "Room Length": `${rH} ${unit} (${roomHFt.toFixed(2)} ft)`,
           "Room Width": `${rW} ${unit} (${roomWFt.toFixed(2)} ft)`,
           "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
           "Rate / sq.ft": `₹${rate.toFixed(2)}`,
           "Total Cost": `₹${totalCost.toFixed(2)}`,
         });
       } else {
-        setError("Please enter room height and width or direct feet.");
+        setError("Please enter room Length and width or direct feet.");
       }
     } else {
       const rH = parseFloat(roomHeight);
       const rW = parseFloat(roomWidth);
       const tL = parseFloat(tileLength);
       const tW = parseFloat(tileWidth);
-      const rate = parseFloat(ratePerPiece) || 0;
       const ppb = parseInt(piecesPerBox) || 1;
+
       if (!rH || !rW) {
-        setError("Please enter room height and width.");
+        setError("Please enter room Length and width.");
         return;
       }
       if (!tL || !tW) {
         setError("Please enter tile length and width.");
         return;
       }
-      if (!rate) {
-        setError("Please enter rate per piece.");
-        return;
-      }
-      if (!ppb) {
-        setError("Please enter pieces per box.");
-        return;
-      }
+
       const roomHFt = toFeet(rH, unit);
       const roomWFt = toFeet(rW, unit);
       const areaSqFt = roomHFt * roomWFt;
       const tileLFt = toFeet(tL, tileUnit);
       const tileWFt = toFeet(tW, tileUnit);
       const tileArea = tileLFt * tileWFt;
+
       if (!tileArea) {
         setError("Tile area cannot be zero.");
         return;
       }
+
       const tilesNeeded = Math.ceil(areaSqFt / tileArea);
-      const totalCost = tilesNeeded * rate;
       const boxesNeeded = Math.ceil(tilesNeeded / ppb);
-      setResult({
-        "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
-        "Tile Area": `${tileArea.toFixed(4)} sq.ft`,
-        "Tiles Needed": `${tilesNeeded} pieces`,
-        "Boxes Needed": `${boxesNeeded} boxes (${ppb} pcs/box)`,
-        "Rate / piece": `₹${rate.toFixed(2)}`,
-        "Total Cost": `₹${totalCost.toFixed(2)}`,
-      });
+
+      if (fitRateType === "perPiece") {
+        const rate = parseFloat(ratePerPiece) || 0;
+        if (!rate) {
+          setError("Please enter rate per piece.");
+          return;
+        }
+        const totalCost = tilesNeeded * rate;
+        setResult({
+          "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
+          "Tile Size": `${tL} × ${tW} ${tileUnit}`,
+          "Tiles Needed": `${tilesNeeded} pieces`,
+          "Boxes Needed": `${boxesNeeded} boxes (${ppb} pcs/box)`,
+          "Rate / piece": `₹${rate.toFixed(2)}`,
+          "Total Cost": `₹${totalCost.toFixed(2)}`,
+        });
+      } else {
+        const rate = parseFloat(ratePerFeet) || 0;
+        if (!rate) {
+          setError("Please enter rate per sq.ft.");
+          return;
+        }
+        const totalCost = areaSqFt * rate;
+        setResult({
+          "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
+          "Tile Size": `${tL} × ${tW} ${tileUnit}`,
+          "Tiles Needed": `${tilesNeeded} pieces`,
+          "Boxes Needed": `${boxesNeeded} boxes (${ppb} pcs/box)`,
+          "Rate / sq.ft": `₹${rate.toFixed(2)}`,
+          "Total Cost": `₹${totalCost.toFixed(2)}`,
+        });
+      }
     }
   };
 
@@ -124,6 +144,7 @@ const TilesCalculator = () => {
     setResult(null);
     setError("");
     setTileUnit("inches");
+    setFitRateType("perPiece");
   };
 
   return (
@@ -186,7 +207,7 @@ const TilesCalculator = () => {
           <h2 className="text-sm font-bold text-foreground uppercase tracking-wide">Room Size</h2>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Height ({unit})</label>
+              <label className="text-xs text-muted-foreground mb-1 block">Length ({unit})</label>
               <input
                 type="number"
                 value={roomHeight}
@@ -286,26 +307,51 @@ const TilesCalculator = () => {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs text-muted-foreground mb-1 block">Rate per piece (₹)</label>
-                <input
-                  type="number"
-                  value={ratePerPiece}
-                  onChange={(e) => setRatePerPiece(e.target.value)}
-                  placeholder="0"
-                  className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                />
+            <div className="space-y-3">
+              <div className="flex gap-2">
+                {(["perPiece", "perSqFt"] as RateType[]).map((rateType) => (
+                  <button
+                    key={rateType}
+                    onClick={() => setFitRateType(rateType)}
+                    className={`flex-1 px-3 py-2 rounded-lg text-xs font-medium border transition-all ${
+                      fitRateType === rateType
+                        ? "bg-accent text-accent-foreground border-accent shadow"
+                        : "bg-card text-muted-foreground border-border hover:border-foreground/20"
+                    }`}
+                  >
+                    {rateType === "perPiece" ? "Rate per Piece" : "Rate per Sq.ft"}
+                  </button>
+                ))}
               </div>
-              <div>
-                <label className="text-xs text-muted-foreground mb-1 block">Pieces per box</label>
-                <input
-                  type="number"
-                  value={piecesPerBox}
-                  onChange={(e) => setPiecesPerBox(e.target.value)}
-                  placeholder="0"
-                  className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                />
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1 block">
+                    {fitRateType === "perPiece" ? "Rate per piece (₹)" : "Rate per sq.ft (₹)"}
+                  </label>
+                  <input
+                    type="number"
+                    value={fitRateType === "perPiece" ? ratePerPiece : ratePerFeet}
+                    onChange={(e) => {
+                      if (fitRateType === "perPiece") {
+                        setRatePerPiece(e.target.value);
+                      } else {
+                        setRatePerFeet(e.target.value);
+                      }
+                    }}
+                    placeholder="0"
+                    className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1 block">Pieces per box</label>
+                  <input
+                    type="number"
+                    value={piecesPerBox}
+                    onChange={(e) => setPiecesPerBox(e.target.value)}
+                    placeholder="0"
+                    className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                  />
+                </div>
               </div>
             </div>
           )}
