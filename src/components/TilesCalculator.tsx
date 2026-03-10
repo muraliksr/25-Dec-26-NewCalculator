@@ -74,6 +74,7 @@ const TilesCalculator = () => {
     setTileWidth("");
     setRatePerFeet("");
     setRatePerPiece("");
+    setPiecesPerBox("");
     setResult(null);
   };
 
