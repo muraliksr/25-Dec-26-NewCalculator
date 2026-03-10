@@ -211,15 +211,27 @@ const TilesCalculator = () => {
               />
             </div>
           ) : (
-            <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Rate per piece (₹)</label>
-              <input
-                type="number"
-                value={ratePerPiece}
-                onChange={(e) => setRatePerPiece(e.target.value)}
-                placeholder="0"
-                className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-              />
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs text-muted-foreground mb-1 block">Rate per piece (₹)</label>
+                <input
+                  type="number"
+                  value={ratePerPiece}
+                  onChange={(e) => setRatePerPiece(e.target.value)}
+                  placeholder="0"
+                  className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-muted-foreground mb-1 block">Pieces per box</label>
+                <input
+                  type="number"
+                  value={piecesPerBox}
+                  onChange={(e) => setPiecesPerBox(e.target.value)}
+                  placeholder="0"
+                  className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+              </div>
             </div>
           )}
         </section>
