@@ -354,25 +354,27 @@ const TilesCalculator = () => {
       {/* About / Footer */}
      <footer className="bg-foreground text-background m-0 py-8 px-4 ">
         <div className="max-w-md mx-auto space-y-4">
-          <h2 className="text-lg font-bold">About Us</h2>
-          <p className="text-sm opacity-80">This is just a tiles calculator</p>
+          <h2 className="text-[15px] font-bold">Created By </h2>
+          <p className="text-[20px] text-white m-0 p-0 hover:text-green-500">
+  Murali Krishnappan
+</p>
           <div className="space-y-3 text-sm">
             <a
-              href="https://wa.me/12345678"
+              href="https://wa.me/8248504272"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity"
             >
-              <MessageCircle size={18} /> 12345678
+              <MessageCircle size={18} /> 8248504272
             </a>
             <a
               href="mailto:murali@123.com"
               className="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity"
             >
-              <Mail size={18} /> murali@123.com
+              <Mail size={18} />muralimuralivip57597@gmail.com
             </a>
             <div className="flex items-center gap-3 opacity-80">
-              <MapPin size={18} /> Kalliyur, Tamil Nadu
+              <MapPin size={18} /> Kalliyur, Tamil Nadu, India.
             </div>
           </div>
         </div>
