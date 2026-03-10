@@ -6,7 +6,7 @@ type Mode = "ratio" | "fit";
 type Unit = "inches" | "feet";
 
 const TilesCalculator = () => {
-  const [mode, setMode] = useState<Mode>("ratio");
+  const [mode, setMode] = useState<Mode>("fit");
   const [unit, setUnit] = useState<Unit>("inches");
 
   // Room
