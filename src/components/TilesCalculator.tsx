@@ -93,17 +93,6 @@ const TilesCalculator = () => {
         {/* Mode Toggle */}
         <div className="grid grid-cols-2 gap-2 bg-card rounded-xl p-1.5 shadow-sm border border-border">
           <button
-            onClick={() => { setMode("ratio"); setResult(null); }}
-            className={`py-2.5 rounded-lg text-sm font-semibold transition-all ${
-              mode === "ratio"
-                ? "bg-primary text-primary-foreground shadow-md"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Ruler size={16} className="inline mr-1.5 -mt-0.5" />
-            Ratio Build Measure
-          </button>
-          <button
             onClick={() => { setMode("fit"); setResult(null); }}
             className={`py-2.5 rounded-lg text-sm font-semibold transition-all ${
               mode === "fit"
@@ -113,6 +102,17 @@ const TilesCalculator = () => {
           >
             <Grid3X3 size={16} className="inline mr-1.5 -mt-0.5" />
             Tile Fit Measure
+          </button>
+          <button
+            onClick={() => { setMode("ratio"); setResult(null); }}
+            className={`py-2.5 rounded-lg text-sm font-semibold transition-all ${
+              mode === "ratio"
+                ? "bg-primary text-primary-foreground shadow-md"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Ruler size={16} className="inline mr-1.5 -mt-0.5" />
+            Ratio Build Measure
           </button>
         </div>
 
