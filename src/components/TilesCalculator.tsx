@@ -4,10 +4,12 @@ import { RotateCcw, Calculator, MessageCircle, Mail, MapPin, Ruler, Grid3X3 } fr
 
 type Mode = "ratio" | "fit";
 type Unit = "inches" | "feet";
+type TileUnit = "inches" | "feet";
 
 const TilesCalculator = () => {
   const [mode, setMode] = useState<Mode>("fit");
   const [unit, setUnit] = useState<Unit>("inches");
+  const [tileUnit, setTileUnit] = useState<TileUnit>("inches");
 
   // Room
   const [roomHeight, setRoomHeight] = useState("");
@@ -25,18 +27,23 @@ const TilesCalculator = () => {
 
   // Result
   const [result, setResult] = useState<Record<string, string> | null>(null);
+  const [error, setError] = useState<string>("");
 
-  const toFeet = (val: number) => (unit === "inches" ? val / 12 : val);
+  const toFeet = (val: number, u: Unit | TileUnit) => (u === "inches" ? val / 12 : val);
 
   const handleCalculate = () => {
+    setError("");
+    setResult(null);
     if (mode === "ratio") {
       const directFeet = parseFloat(totalFeetDirect);
       const rH = parseFloat(roomHeight);
       const rW = parseFloat(roomWidth);
       const rate = parseFloat(ratePerFeet) || 0;
-
+      if (!rate) {
+        setError("Please enter rate per sq.ft.");
+        return;
+      }
       if (directFeet) {
-        // Direct feet calculation
         const totalCost = directFeet * rate;
         setResult({
           "Total Feet": `${directFeet} ft`,
@@ -44,8 +51,8 @@ const TilesCalculator = () => {
           "Total Cost": `₹${totalCost.toFixed(2)}`,
         });
       } else if (rH && rW) {
-        const roomHFt = toFeet(rH);
-        const roomWFt = toFeet(rW);
+        const roomHFt = toFeet(rH, unit);
+        const roomWFt = toFeet(rW, unit);
         const areaSqFt = roomHFt * roomWFt;
         const totalCost = areaSqFt * rate;
         setResult({
@@ -55,24 +62,44 @@ const TilesCalculator = () => {
           "Rate / sq.ft": `₹${rate.toFixed(2)}`,
           "Total Cost": `₹${totalCost.toFixed(2)}`,
         });
+      } else {
+        setError("Please enter room height and width or direct feet.");
       }
     } else {
       const rH = parseFloat(roomHeight);
       const rW = parseFloat(roomWidth);
-      if (!rH || !rW) return;
-      const roomHFt = toFeet(rH);
-      const roomWFt = toFeet(rW);
-      const areaSqFt = roomHFt * roomWFt;
       const tL = parseFloat(tileLength);
       const tW = parseFloat(tileWidth);
-      if (!tL || !tW) return;
-      const tileLFt = tL / 12;
-      const tileWFt = tW / 12;
-      const tileArea = tileLFt * tileWFt;
-      const tilesNeeded = Math.ceil(areaSqFt / tileArea);
       const rate = parseFloat(ratePerPiece) || 0;
-      const totalCost = tilesNeeded * rate;
       const ppb = parseInt(piecesPerBox) || 1;
+      if (!rH || !rW) {
+        setError("Please enter room height and width.");
+        return;
+      }
+      if (!tL || !tW) {
+        setError("Please enter tile length and width.");
+        return;
+      }
+      if (!rate) {
+        setError("Please enter rate per piece.");
+        return;
+      }
+      if (!ppb) {
+        setError("Please enter pieces per box.");
+        return;
+      }
+      const roomHFt = toFeet(rH, unit);
+      const roomWFt = toFeet(rW, unit);
+      const areaSqFt = roomHFt * roomWFt;
+      const tileLFt = toFeet(tL, tileUnit);
+      const tileWFt = toFeet(tW, tileUnit);
+      const tileArea = tileLFt * tileWFt;
+      if (!tileArea) {
+        setError("Tile area cannot be zero.");
+        return;
+      }
+      const tilesNeeded = Math.ceil(areaSqFt / tileArea);
+      const totalCost = tilesNeeded * rate;
       const boxesNeeded = Math.ceil(tilesNeeded / ppb);
       setResult({
         "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
@@ -95,12 +122,14 @@ const TilesCalculator = () => {
     setPiecesPerBox("");
     setTotalFeetDirect("");
     setResult(null);
+    setError("");
+    setTileUnit("inches");
   };
 
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="bg-primary text-primary-foreground py-5 px-4 text-center shadow-lg">
+      <header className="bg-primary text-primary-foreground pt-[30px] pb-[10px] px-4 text-center shadow-lg">
         <div className="flex items-center justify-center gap-2 mb-1">
           <Grid3X3 size={28} />
           <h1 className="text-2xl font-bold tracking-tight">Tiles Calculator</h1>
@@ -188,7 +217,7 @@ const TilesCalculator = () => {
               exit={{ opacity: 0, height: 0 }}
               className="bg-card rounded-xl p-4 shadow-sm border border-border space-y-3 overflow-hidden"
             >
-              <h2 className="text-sm font-bold text-foreground uppercase tracking-wide">Tile Size (inches)</h2>
+              <h2 className="text-sm font-bold text-foreground uppercase tracking-wide">Tile Size</h2>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">Tile Length</label>
@@ -210,6 +239,21 @@ const TilesCalculator = () => {
                     className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                 </div>
+              </div>
+              <div className="flex gap-2 mt-3">
+                {["inches", "feet"].map((u) => (
+                  <button
+                    key={u}
+                    onClick={() => setTileUnit(u as TileUnit)}
+                    className={`px-5 py-2 rounded-lg text-sm font-medium border transition-all ${
+                      tileUnit === u
+                        ? "bg-accent text-accent-foreground border-accent shadow"
+                        : "bg-card text-muted-foreground border-border hover:border-foreground/20"
+                    }`}
+                  >
+                    {u.charAt(0).toUpperCase() + u.slice(1)}
+                  </button>
+                ))}
               </div>
             </motion.section>
           )}
@@ -282,6 +326,9 @@ const TilesCalculator = () => {
             <Calculator size={16} /> Calculate
           </button>
         </div>
+        {error && (
+          <div className="mt-3 text-center text-sm text-red-600 font-semibold">{error}</div>
+        )}
 
         {/* Result */}
         <AnimatePresence>
