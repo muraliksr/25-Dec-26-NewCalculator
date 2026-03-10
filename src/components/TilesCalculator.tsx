@@ -29,24 +29,40 @@ const TilesCalculator = () => {
   const toFeet = (val: number) => (unit === "inches" ? val / 12 : val);
 
   const handleCalculate = () => {
-    const rH = parseFloat(roomHeight);
-    const rW = parseFloat(roomWidth);
-    if (!rH || !rW) return;
-
-    const roomHFt = toFeet(rH);
-    const roomWFt = toFeet(rW);
-    const areaSqFt = roomHFt * roomWFt;
-
     if (mode === "ratio") {
+      const directFeet = parseFloat(totalFeetDirect);
+      const rH = parseFloat(roomHeight);
+      const rW = parseFloat(roomWidth);
       const rate = parseFloat(ratePerFeet) || 0;
-      const totalCost = areaSqFt * rate;
-      setResult({
-        "Room Height": `${rH} ${unit} (${roomHFt.toFixed(2)} ft)`,
-        "Room Width": `${rW} ${unit} (${roomWFt.toFixed(2)} ft)`,
-        "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
-        "Rate / sq.ft": `₹${rate.toFixed(2)}`,
-        "Total Cost": `₹${totalCost.toFixed(2)}`,
-      });
+
+      if (directFeet) {
+        // Direct feet calculation
+        const totalCost = directFeet * rate;
+        setResult({
+          "Total Feet": `${directFeet} ft`,
+          "Rate / sq.ft": `₹${rate.toFixed(2)}`,
+          "Total Cost": `₹${totalCost.toFixed(2)}`,
+        });
+      } else if (rH && rW) {
+        const roomHFt = toFeet(rH);
+        const roomWFt = toFeet(rW);
+        const areaSqFt = roomHFt * roomWFt;
+        const totalCost = areaSqFt * rate;
+        setResult({
+          "Room Height": `${rH} ${unit} (${roomHFt.toFixed(2)} ft)`,
+          "Room Width": `${rW} ${unit} (${roomWFt.toFixed(2)} ft)`,
+          "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
+          "Rate / sq.ft": `₹${rate.toFixed(2)}`,
+          "Total Cost": `₹${totalCost.toFixed(2)}`,
+        });
+      }
+    } else {
+      const rH = parseFloat(roomHeight);
+      const rW = parseFloat(roomWidth);
+      if (!rH || !rW) return;
+      const roomHFt = toFeet(rH);
+      const roomWFt = toFeet(rW);
+      const areaSqFt = roomHFt * roomWFt;
     } else {
       const tL = parseFloat(tileLength);
       const tW = parseFloat(tileWidth);
