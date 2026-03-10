@@ -105,7 +105,7 @@ const TilesCalculator = () => {
           <Grid3X3 size={28} />
           <h1 className="text-2xl font-bold tracking-tight">Tiles Calculator</h1>
         </div>
-        <p className="text-sm opacity-90">Calculate symbol tiles & measurements</p>
+        {/* <p className="text-sm opacity-90">Calculate symbol tiles & measurements</p> */}
       </header>
 
       <main className="max-w-md mx-auto px-4 py-6 space-y-5">
@@ -120,7 +120,7 @@ const TilesCalculator = () => {
             }`}
           >
             <Grid3X3 size={16} className="inline mr-1.5 -mt-0.5" />
-            Tile Fit Measure
+             Building Measure
           </button>
           <button
             onClick={() => { setMode("ratio"); setResult(null); }}
@@ -131,7 +131,7 @@ const TilesCalculator = () => {
             }`}
           >
             <Ruler size={16} className="inline mr-1.5 -mt-0.5" />
-            Ratio Build Measure
+            Fitter Measure
           </button>
         </div>
 
@@ -305,7 +305,7 @@ const TilesCalculator = () => {
       </main>
 
       {/* About / Footer */}
-      <footer className="bg-foreground text-background mt-8 py-8 px-4">
+     <footer className="bg-foreground text-background m-0 py-8 px-4 ">
         <div className="max-w-md mx-auto space-y-4">
           <h2 className="text-lg font-bold">About Us</h2>
           <p className="text-sm opacity-80">This is just a tiles calculator</p>
