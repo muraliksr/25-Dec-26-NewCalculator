@@ -40,6 +40,8 @@ const TilesCalculator = () => {
       const rate = parseFloat(ratePerFeet) || 0;
       const totalCost = areaSqFt * rate;
       setResult({
+        "Room Height": `${rH} ${unit} (${roomHFt.toFixed(2)} ft)`,
+        "Room Width": `${rW} ${unit} (${roomWFt.toFixed(2)} ft)`,
         "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
         "Rate / sq.ft": `₹${rate.toFixed(2)}`,
         "Total Cost": `₹${totalCost.toFixed(2)}`,
