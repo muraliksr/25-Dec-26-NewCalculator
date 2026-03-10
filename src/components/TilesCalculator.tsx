@@ -57,7 +57,6 @@ const TilesCalculator = () => {
         });
       }
     } else {
-    } else {
       const rH = parseFloat(roomHeight);
       const rW = parseFloat(roomWidth);
       if (!rH || !rW) return;
