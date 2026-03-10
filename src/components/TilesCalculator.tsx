@@ -57,6 +57,7 @@ const TilesCalculator = () => {
         "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
         "Tile Area": `${tileArea.toFixed(4)} sq.ft`,
         "Tiles Needed": `${tilesNeeded} pieces`,
+        "Boxes (8 pcs/box)": `${Math.ceil(tilesNeeded / 8)} boxes`,
         "Rate / piece": `₹${rate.toFixed(2)}`,
         "Total Cost": `₹${totalCost.toFixed(2)}`,
       });
