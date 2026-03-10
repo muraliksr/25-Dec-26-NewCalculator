@@ -1,0 +1,289 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { RotateCcw, Calculator, MessageCircle, Mail, MapPin, Ruler, Grid3X3 } from "lucide-react";
+
+type Mode = "ratio" | "fit";
+type Unit = "inches" | "feet";
+
+const TilesCalculator = () => {
+  const [mode, setMode] = useState<Mode>("ratio");
+  const [unit, setUnit] = useState<Unit>("inches");
+
+  // Room
+  const [roomHeight, setRoomHeight] = useState("");
+  const [roomWidth, setRoomWidth] = useState("");
+
+  // Tiles (only for fit mode)
+  const [tileLength, setTileLength] = useState("");
+  const [tileWidth, setTileWidth] = useState("");
+
+  // Rate
+  const [ratePerFeet, setRatePerFeet] = useState("");
+  const [ratePerPiece, setRatePerPiece] = useState("");
+
+  // Result
+  const [result, setResult] = useState<Record<string, string> | null>(null);
+
+  const toFeet = (val: number) => (unit === "inches" ? val / 12 : val);
+
+  const handleCalculate = () => {
+    const rH = parseFloat(roomHeight);
+    const rW = parseFloat(roomWidth);
+    if (!rH || !rW) return;
+
+    const roomHFt = toFeet(rH);
+    const roomWFt = toFeet(rW);
+    const areaSqFt = roomHFt * roomWFt;
+
+    if (mode === "ratio") {
+      const rate = parseFloat(ratePerFeet) || 0;
+      const totalCost = areaSqFt * rate;
+      setResult({
+        "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
+        "Rate / sq.ft": `₹${rate.toFixed(2)}`,
+        "Total Cost": `₹${totalCost.toFixed(2)}`,
+      });
+    } else {
+      const tL = parseFloat(tileLength);
+      const tW = parseFloat(tileWidth);
+      if (!tL || !tW) return;
+      const tileLFt = tL / 12;
+      const tileWFt = tW / 12;
+      const tileArea = tileLFt * tileWFt;
+      const tilesNeeded = Math.ceil(areaSqFt / tileArea);
+      const rate = parseFloat(ratePerPiece) || 0;
+      const totalCost = tilesNeeded * rate;
+      setResult({
+        "Room Area": `${areaSqFt.toFixed(2)} sq.ft`,
+        "Tile Area": `${tileArea.toFixed(4)} sq.ft`,
+        "Tiles Needed": `${tilesNeeded} pieces`,
+        "Rate / piece": `₹${rate.toFixed(2)}`,
+        "Total Cost": `₹${totalCost.toFixed(2)}`,
+      });
+    }
+  };
+
+  const handleReset = () => {
+    setRoomHeight("");
+    setRoomWidth("");
+    setTileLength("");
+    setTileWidth("");
+    setRatePerFeet("");
+    setRatePerPiece("");
+    setResult(null);
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="bg-primary text-primary-foreground py-5 px-4 text-center shadow-lg">
+        <div className="flex items-center justify-center gap-2 mb-1">
+          <Grid3X3 size={28} />
+          <h1 className="text-2xl font-bold tracking-tight">Tiles Calculator</h1>
+        </div>
+        <p className="text-sm opacity-90">Calculate symbol tiles & measurements</p>
+      </header>
+
+      <main className="max-w-md mx-auto px-4 py-6 space-y-5">
+        {/* Mode Toggle */}
+        <div className="grid grid-cols-2 gap-2 bg-card rounded-xl p-1.5 shadow-sm border border-border">
+          <button
+            onClick={() => { setMode("ratio"); setResult(null); }}
+            className={`py-2.5 rounded-lg text-sm font-semibold transition-all ${
+              mode === "ratio"
+                ? "bg-primary text-primary-foreground shadow-md"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Ruler size={16} className="inline mr-1.5 -mt-0.5" />
+            Ratio Build Measure
+          </button>
+          <button
+            onClick={() => { setMode("fit"); setResult(null); }}
+            className={`py-2.5 rounded-lg text-sm font-semibold transition-all ${
+              mode === "fit"
+                ? "bg-primary text-primary-foreground shadow-md"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Grid3X3 size={16} className="inline mr-1.5 -mt-0.5" />
+            Tile Fit Measure
+          </button>
+        </div>
+
+        {/* Unit Toggle */}
+        <div className="flex gap-2 justify-center">
+          {(["inches", "feet"] as Unit[]).map((u) => (
+            <button
+              key={u}
+              onClick={() => setUnit(u)}
+              className={`px-5 py-2 rounded-lg text-sm font-medium border transition-all ${
+                unit === u
+                  ? "bg-accent text-accent-foreground border-accent shadow"
+                  : "bg-card text-muted-foreground border-border hover:border-foreground/20"
+              }`}
+            >
+              {u.charAt(0).toUpperCase() + u.slice(1)}
+            </button>
+          ))}
+        </div>
+
+        {/* Room Size */}
+        <section className="bg-card rounded-xl p-4 shadow-sm border border-border space-y-3">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wide">Room Size</h2>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs text-muted-foreground mb-1 block">Height ({unit})</label>
+              <input
+                type="number"
+                value={roomHeight}
+                onChange={(e) => setRoomHeight(e.target.value)}
+                placeholder="0"
+                className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              />
+            </div>
+            <div>
+              <label className="text-xs text-muted-foreground mb-1 block">Width ({unit})</label>
+              <input
+                type="number"
+                value={roomWidth}
+                onChange={(e) => setRoomWidth(e.target.value)}
+                placeholder="0"
+                className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Tile Size (fit mode only) */}
+        <AnimatePresence>
+          {mode === "fit" && (
+            <motion.section
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="bg-card rounded-xl p-4 shadow-sm border border-border space-y-3 overflow-hidden"
+            >
+              <h2 className="text-sm font-bold text-foreground uppercase tracking-wide">Tile Size (inches)</h2>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1 block">Tile Length</label>
+                  <input
+                    type="number"
+                    value={tileLength}
+                    onChange={(e) => setTileLength(e.target.value)}
+                    placeholder="0"
+                    className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1 block">Tile Width</label>
+                  <input
+                    type="number"
+                    value={tileWidth}
+                    onChange={(e) => setTileWidth(e.target.value)}
+                    placeholder="0"
+                    className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                  />
+                </div>
+              </div>
+            </motion.section>
+          )}
+        </AnimatePresence>
+
+        {/* Rate */}
+        <section className="bg-card rounded-xl p-4 shadow-sm border border-border space-y-3">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wide">Rate</h2>
+          {mode === "ratio" ? (
+            <div>
+              <label className="text-xs text-muted-foreground mb-1 block">Rate per sq.ft (₹)</label>
+              <input
+                type="number"
+                value={ratePerFeet}
+                onChange={(e) => setRatePerFeet(e.target.value)}
+                placeholder="0"
+                className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              />
+            </div>
+          ) : (
+            <div>
+              <label className="text-xs text-muted-foreground mb-1 block">Rate per piece (₹)</label>
+              <input
+                type="number"
+                value={ratePerPiece}
+                onChange={(e) => setRatePerPiece(e.target.value)}
+                placeholder="0"
+                className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              />
+            </div>
+          )}
+        </section>
+
+        {/* Buttons */}
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            onClick={handleReset}
+            className="flex items-center justify-center gap-2 py-3 rounded-xl border border-border bg-card text-foreground font-semibold text-sm hover:bg-secondary transition-colors"
+          >
+            <RotateCcw size={16} /> Reset
+          </button>
+          <button
+            onClick={handleCalculate}
+            className="flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity shadow-md"
+          >
+            <Calculator size={16} /> Calculate
+          </button>
+        </div>
+
+        {/* Result */}
+        <AnimatePresence>
+          {result && (
+            <motion.section
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              className="bg-card rounded-xl p-4 shadow-md border-2 border-primary/30 space-y-2"
+            >
+              <h2 className="text-sm font-bold text-primary uppercase tracking-wide mb-3">Result</h2>
+              {Object.entries(result).map(([k, v]) => (
+                <div key={k} className="flex justify-between text-sm py-1.5 border-b border-border last:border-0">
+                  <span className="text-muted-foreground">{k}</span>
+                  <span className="font-semibold text-foreground">{v}</span>
+                </div>
+              ))}
+            </motion.section>
+          )}
+        </AnimatePresence>
+      </main>
+
+      {/* About / Footer */}
+      <footer className="bg-foreground text-background mt-8 py-8 px-4">
+        <div className="max-w-md mx-auto space-y-4">
+          <h2 className="text-lg font-bold">About Us</h2>
+          <p className="text-sm opacity-80">This is just a tiles calculator</p>
+          <div className="space-y-3 text-sm">
+            <a
+              href="https://wa.me/12345678"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity"
+            >
+              <MessageCircle size={18} /> 12345678
+            </a>
+            <a
+              href="mailto:murali@123.com"
+              className="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity"
+            >
+              <Mail size={18} /> murali@123.com
+            </a>
+            <div className="flex items-center gap-3 opacity-80">
+              <MapPin size={18} /> Kalliyur, Tamil Nadu
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default TilesCalculator;
