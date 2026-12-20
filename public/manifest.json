@@ -1,0 +1,39 @@
+{
+  "background_color": "#ffffff",
+  "description": "Tile measurement and calculation app",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Calculator",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Tile Calc",
+  "start_url": "/",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "https://tiles-calculator-rho.vercel.app/favicon.svg",
+      "type": "image/svg+xml",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    },
+    {
+      "src": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/edf3e969-b976-4577-b682-fc4d8dafe514/id-preview-be77a6a6--de5b35a9-796f-4b41-897f-d070202fc871.lovable.app-1773159601623.png",
+      "type": "image/png",
+      "sizes": "1920x1080",
+      "isSquare": false,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 1920,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ]
+} 
