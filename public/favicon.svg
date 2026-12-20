@@ -1,12 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-  <rect width="16" height="16" rx="3" fill="#10B981"/>
-  <rect x="3" y="3" width="2" height="2" rx="0.4" fill="#FFFFFF"/>
-  <rect x="6" y="3" width="2" height="2" rx="0.4" fill="#FFFFFF"/>
-  <rect x="9" y="3" width="2" height="2" rx="0.4" fill="#FFFFFF"/>
-  <rect x="3" y="6" width="2" height="2" rx="0.4" fill="#FFFFFF"/>
-  <rect x="6" y="6" width="2" height="2" rx="0.4" fill="#FFFFFF"/>
-  <rect x="9" y="6" width="2" height="2" rx="0.4" fill="#FFFFFF"/>
-  <rect x="3" y="9" width="2" height="2" rx="0.4" fill="#FFFFFF"/>
-  <rect x="6" y="9" width="2" height="2" rx="0.4" fill="#FFFFFF"/>
-  <rect x="9" y="9" width="2" height="2" rx="0.4" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="12" fill="#245c43"/>
+  <rect x="8" y="8" width="10" height="10" rx="2.5" fill="#ffffff"/>
+  <rect x="22" y="8" width="10" height="10" rx="2.5" fill="#a9cfb4"/>
+  <rect x="8" y="22" width="10" height="10" rx="2.5" fill="#a9cfb4"/>
+  <rect x="22" y="22" width="10" height="10" rx="2.5" fill="#ffffff"/>
 </svg>
