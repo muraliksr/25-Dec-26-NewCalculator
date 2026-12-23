@@ -92,8 +92,8 @@ button {
 
 .brand-mark {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 45px;
+  height: 45px;
   place-items: center;
   border-radius: 10px;
   background: #245c43;
@@ -112,12 +112,12 @@ button {
   grid-template-columns: repeat(2, 7px);
   align-content: center;
   justify-content: center;
-  gap: 3px;
+  gap: 4px 6px;
 }
 
 .tilevora-mark > span {
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
   border-radius: 2px;
   background: #fff;
 }
@@ -406,19 +406,25 @@ button {
 
 .section-heading {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
 }
 
 .section-icon {
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 45px;
+  height: 45px;
   flex: 0 0 auto;
   place-items: center;
   border-radius: 9px;
   background: #eef4ef;
   color: #347457;
+}
+
+.section-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.2;
 }
 
 .section-title-group {
@@ -438,10 +444,10 @@ button {
 }
 
 .section-title-group h2 {
-  margin: 4px 0 3px;
+  margin: 1px 0 3px;
   color: #22342a;
   font-family: Manrope, sans-serif;
-  font-size: 17px;
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.4px;
 }
@@ -471,7 +477,7 @@ button {
   min-height: 16px;
   color: #91a097;
   font-family: "DM Mono", monospace;
-  font-size: 10px;
+  font-size: 25px;
 }
 
 .calculator-display output {
@@ -479,14 +485,14 @@ button {
   overflow: hidden;
   color: #1d3d2d;
   font-family: "DM Mono", monospace;
-  font-size: 27px;
+  font-size: 29px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .calculator-error {
   color: #b34e42;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .keypad {
@@ -503,7 +509,7 @@ button {
   background: #fff;
   color: #34443a;
   font-family: "DM Mono", monospace;
-  font-size: 13px;
+  font-size: 14px;
   transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
 }
 
@@ -517,14 +523,14 @@ button {
   background: #f0f4f0;
   color: #65756a;
   font-family: "DM Sans", sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .key-operator {
   background: #edf4ef;
   color: #347457;
-  font-size: 16px;
+  font-size: 17px;
 }
 
 .key-zero {
@@ -535,7 +541,7 @@ button {
   border-color: #285d43;
   background: #285d43;
   color: white;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .key-equals:hover {
@@ -605,7 +611,7 @@ button {
   outline: none;
   background: repeating-linear-gradient(to bottom, #fff 0, #fff 27px, #edf1ed 28px);
   color: #304337;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 28px;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
@@ -633,12 +639,12 @@ button {
 
 .notes-footer > span {
   color: #8d9991;
-  font-size: 9px;
+  font-size:15px;
 }
 
 .note-actions {
   display: flex;
-  gap: 7px;
+  gap: 20px;
 }
 
 .button {
@@ -650,7 +656,7 @@ button {
   padding: 0 10px;
   border: 1px solid transparent;
   border-radius: 6px;
-  font-size: 10px;
+  font-size: 20px;
   font-weight: 600;
   transition: background 140ms ease, color 140ms ease;
 }
@@ -697,7 +703,7 @@ button {
 
 .field-label {
   color: #68766d;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -717,7 +723,7 @@ button {
   outline: none;
   background: #fbfcfb;
   color: #2e4035;
-  font-size: 12px;
+  font-size: 13px;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -817,7 +823,7 @@ button {
 .area-result-copy strong {
   color: #234a35;
   font-family: Manrope, sans-serif;
-  font-size: 20px;
+  font-size: 21px;
   letter-spacing: -0.6px;
 }
 
@@ -861,7 +867,7 @@ button {
   gap: 8px;
   margin-bottom: 13px;
   color: #526258;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -893,7 +899,7 @@ button {
   gap: 7px;
   margin-top: 12px;
   color: #8e9b92;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .custom-tile-inputs {
@@ -927,7 +933,7 @@ button {
   margin: 4px 0 0;
   color: #2b3f32;
   font-family: Manrope, sans-serif;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: -0.3px;
 }
 
@@ -965,7 +971,7 @@ button {
 .estimate-card > span {
   color: #849087;
   font-family: "DM Mono", monospace;
-  font-size: 7px;
+  font-size: 8px;
   letter-spacing: 0.65px;
   line-height: 1.4;
 }
@@ -973,7 +979,7 @@ button {
 .estimate-card strong {
   color: #33493a;
   font-family: Manrope, sans-serif;
-  font-size: clamp(15px, 1.4vw, 21px);
+  font-size: clamp(16px, 1.4vw, 22px);
   font-weight: 700;
   letter-spacing: -0.6px;
   white-space: nowrap;
@@ -982,7 +988,7 @@ button {
 .estimate-card strong small {
   color: #829087;
   font-family: "DM Sans", sans-serif;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0;
 }
@@ -1002,7 +1008,7 @@ button {
 .estimate-card-primary em {
   margin-top: -6px;
   color: #bfd3c4;
-  font-size: 8px;
+  font-size: 9px;
   font-style: normal;
 }
 
@@ -1016,7 +1022,7 @@ button {
   gap: 8px;
   margin: 13px 0 0;
   color: #87938a;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.55;
 }
 
@@ -1383,7 +1389,7 @@ button {
 
 .app-header .brand > .tilevora-wordmark {
   display: inline;
-  font-size: 19px;
+  font-size: 27px;
 }
 
 .header-caption {
@@ -1391,14 +1397,14 @@ button {
   padding-right: 22px;
   color: #8d9991;
   font-family: "DM Mono", monospace;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 1.25px;
 }
 
 .menu-toggle {
   display: inline-flex;
-  min-width: 100px;
-  height: 39px;
+  min-width: 40px;
+  height: 40px;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -1406,8 +1412,6 @@ button {
   border-radius: 8px;
   background: white;
   color: #335442;
-  font-size: 12px;
-  font-weight: 700;
   transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
 
@@ -1500,7 +1504,7 @@ button {
 .menu-heading strong {
   color: #263d2f;
   font-family: Manrope, sans-serif;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .menu-count {
@@ -1515,7 +1519,7 @@ button {
 
 .menu-items {
   display: grid;
-  gap: 4px;
+  gap: 15px;
   padding: 11px 0;
 }
 
@@ -1530,7 +1534,7 @@ button {
   background: transparent;
   color: #617067;
   text-align: left;
-  font-size: 12px;
+  font-size: 22px;
   font-weight: 600;
   transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
 }
@@ -1577,7 +1581,7 @@ button {
   padding: 12px 3px 0;
   border-top: 1px solid #edf0ed;
   font-family: "DM Sans", sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0;
 }
 
@@ -1646,30 +1650,31 @@ button {
 }
 
 .calculator-view .calculator-display output {
-  font-size: clamp(32px, 7vw, 42px);
+  font-size: clamp(34px, 7vw, 44px);
 }
 
 .calculator-view .keypad {
   gap: 9px;
   margin-top: 12px;
+  min-height: 550px;
 }
 
 .calculator-view .key {
   min-height: clamp(48px, 9vw, 62px);
   border-radius: 9px;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .calculator-view .key-utility {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .calculator-view .key-operator {
-  font-size: 21px;
+  font-size: 22px;
 }
 
 .calculator-view .key-equals {
-  font-size: 23px;
+  font-size: 24px;
 }
 
 .keyboard-hint {
@@ -1688,12 +1693,15 @@ button {
 }
 
 .notepad-panel {
+  width: 100%;
+  max-width: 530px;
   min-height: 430px;
+  margin: 0 auto;
   padding: clamp(20px, 4vw, 30px);
 }
 
 .notepad-panel .notes-area {
-  min-height: 285px;
+  min-height: 550px;
 }
 
 .measure-panel,
@@ -1863,6 +1871,23 @@ button {
 
   .estimate-card-primary {
     grid-row: span 2;
+  }
+
+  .calculator-view .calculator-display output {
+    font-size: clamp(30px, 9.7vw, 40px);
+  }
+
+  .calculator-view .key {
+    font-size: clamp(25px, 7.3vw, 30px);
+  }
+
+  .calculator-view .key-utility {
+    font-size: clamp(25px, 6vw, 25px);
+  }
+
+  .calculator-view .key-operator,
+  .calculator-view .key-equals {
+    font-size: clamp(25px, 7.3vw, 30px);
   }
 }
 

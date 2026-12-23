@@ -39,7 +39,7 @@ const UNIT_OPTIONS: { value: MeasurementUnit; label: string }[] = [
 const NAV_ITEMS: { id: SectionId; label: string; icon: React.ReactNode }[] = [
   { id: "calculator", label: "Basic Calculator", icon: <Calculator size={19} /> },
   { id: "notepad", label: "Notepad", icon: <StickyNote size={19} /> },
-  { id: "building", label: "Building Measurement Calculator", icon: <Ruler size={19} /> },
+  { id: "building", label: "Building Measurement", icon: <Ruler size={19} /> },
   { id: "tiles", label: "Tile Fitter Calculator", icon: <Grid2X2 size={19} /> },
 ];
 
@@ -187,7 +187,7 @@ const TilesCalculator = () => {
     if (!notesLoaded) return;
     try {
       window.localStorage.setItem("grout-guru-notes", notes);
-      setNoteStatus("Saved automatically");
+      setNoteStatus("");
     } catch {
       setNoteStatus("Unable to save notes in this browser.");
     }
@@ -432,7 +432,7 @@ const TilesCalculator = () => {
           <span className="menu-toggle-icon">
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </span>
-          <span>Menu</span>
+          {/* <span>Menu</span> */}
         </button>
       </header>
 
@@ -451,8 +451,8 @@ const TilesCalculator = () => {
       >
         <div className="menu-heading">
           <div>
-            <span>WORKSPACE</span>
-            <strong>Choose a tool</strong>
+            {/* <span>WORKSPACE</span> */}
+            {/* <strong>Choose a tool</strong> */}
           </div>
           <span className="menu-count">04</span>
         </div>
@@ -471,10 +471,10 @@ const TilesCalculator = () => {
             </button>
           ))}
         </div>
-        <div className="menu-footnote">
+        {/* <div className="menu-footnote">
           <span className="status-dot" />
           Your tools, all in one place
-        </div>
+        </div> */}
       </nav>
 
       <main className="section-main">
@@ -524,10 +524,10 @@ const TilesCalculator = () => {
               <button className="key" onClick={() => inputDigit(".")}>.</button>
               <button className="key key-equals" onClick={calculateResult}>=</button>
             </div>
-            <div className="keyboard-hint">
+            {/* <div className="keyboard-hint">
               <span>Keyboard supported</span>
               <kbd>Enter</kbd> result <span>·</span> <kbd>Esc</kbd> clear
-            </div>
+            </div> */}
           </article>
         </section>
 
@@ -546,18 +546,18 @@ const TilesCalculator = () => {
                 description="Notes save automatically on this device."
                 icon={<StickyNote size={19} />}
               />
-              <span className="saved-badge"><span /> LOCAL</span>
+              {/* <span className="saved-badge"><span /> LOCAL</span> */}
             </div>
             <label className="sr-only" htmlFor="project-notes">Project notes</label>
             <textarea
               id="project-notes"
               className="notes-area"
-              placeholder={"Add measurements, material lists."}
+              // placeholder={"Add measurements, material lists."}
               value={notes}
               onChange={(event) => setNotes(event.target.value)}
             />
             <div className="notes-footer">
-              <span aria-live="polite">{noteStatus || "Private to this device"}</span>
+              <span className="sr-only" aria-live="polite">{noteStatus}</span>
               <div className="note-actions">
                 <button
                   className="button button-quiet"
@@ -585,7 +585,7 @@ const TilesCalculator = () => {
             <SectionHeading
               id="building-title"
               eyebrow="ROOM MEASUREMENT"
-              title="Building Measurement Calculator"
+              title="Building Measurement"
               description="Enter both dimensions, choose their shared unit, then calculate the area in square feet."
               icon={<Ruler size={19} />}
             />

@@ -2,11 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tilevora — Construction Calculators</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Tile Calculator</title>
     <meta name="description" content="Plan room measurements, estimate tile quantities, and keep project notes with Tilevora's construction calculator toolkit.">
-    <meta name="theme-color" content="#183f31" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Tile Calc" />
+    <meta name="format-detection" content="telephone=no" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/edf3e969-b976-4577-b682-fc4d8dafe514/id-preview-be77a6a6--de5b35a9-796f-4b41-897f-d070202fc871.lovable.app-1773159601623.png">
@@ -18,11 +24,22 @@
     <meta name="twitter:title" content="Tilevora — Construction Calculators">
     <meta property="og:description" content="Plan room measurements, estimate tile quantities, and keep project notes.">
     <meta name="twitter:description" content="Plan room measurements, estimate tile quantities, and keep project notes.">
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="/manifest.json" />
 </head>
 
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/service-worker.js")
+            .catch((error) => {
+              console.error("Service worker registration failed:", error);
+            });
+        });
+      }
+    </script>
   </body>
 </html>
