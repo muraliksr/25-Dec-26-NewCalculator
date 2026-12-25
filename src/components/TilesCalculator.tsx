@@ -16,30 +16,33 @@ import {
   calculateTileEstimate,
   formatArea,
   toFeet,
-  type MeasurementUnit,
 } from "@/lib/calculations";
 
 type Operator = "+" | "-" | "×" | "÷";
-type TilePreset = "2x2" | "2x4" | "1x2" | "1x1" | "custom";
+type TilePreset = "2x2" | "2x4" | "2x5" | "custom";
+type TileUnit = "ft" | "mm";
 type SectionId = "calculator" | "notepad" | "building" | "tiles";
 
-const TILE_PRESETS: Record<Exclude<TilePreset, "custom">, [number, number]> = {
-  "2x2": [2, 2],
-  "2x4": [2, 4],
-  "1x2": [1, 2],
-  "1x1": [1, 1],
+const TILE_PRESETS: Record<
+  TileUnit,
+  Record<Exclude<TilePreset, "custom">, [number, number]>
+> = {
+  ft: {
+    "2x2": [2, 2],
+    "2x4": [2, 4],
+    "2x5": [2, 5],
+  },
+  mm: {
+    "2x2": [600, 600],
+    "2x4": [600, 1200],
+    "2x5": [600, 1500],
+  },
 };
-
-const UNIT_OPTIONS: { value: MeasurementUnit; label: string }[] = [
-  { value: "ft", label: "Feet (ft)" },
-  { value: "mm", label: "Millimetres (mm)" },
-  { value: "cm", label: "Centimetres (cm)" },
-];
 
 const NAV_ITEMS: { id: SectionId; label: string; icon: React.ReactNode }[] = [
   { id: "calculator", label: "Basic Calculator", icon: <Calculator size={19} /> },
   { id: "notepad", label: "Notepad", icon: <StickyNote size={19} /> },
-  { id: "building", label: "Building Measurement", icon: <Ruler size={19} /> },
+  { id: "building", label: "Rooms Measurement", icon: <Ruler size={19} /> },
   { id: "tiles", label: "Tile Fitter Calculator", icon: <Grid2X2 size={19} /> },
 ];
 
@@ -95,32 +98,6 @@ function NumberField({
   );
 }
 
-function UnitSelect({
-  value,
-  onChange,
-  label,
-}: {
-  value: MeasurementUnit;
-  onChange: (value: MeasurementUnit) => void;
-  label: string;
-}) {
-  return (
-    <label className="field unit-field">
-      <span className="field-label">{label}</span>
-      <select
-        value={value}
-        onChange={(event) => onChange(event.target.value as MeasurementUnit)}
-      >
-        {UNIT_OPTIONS.map((option) => (
-          <option value={option.value} key={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-}
-
 function SectionHeading({
   id,
   eyebrow,
@@ -162,12 +139,13 @@ const TilesCalculator = () => {
   const [noteStatus, setNoteStatus] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const [buildingUnit, setBuildingUnit] = useState<MeasurementUnit>("ft");
+  const buildingUnit = "ft";
   const [buildingLength, setBuildingLength] = useState("");
   const [buildingWidth, setBuildingWidth] = useState("");
   const [calculatedBuildingArea, setCalculatedBuildingArea] = useState<number | null>(null);
   const [buildingError, setBuildingError] = useState("");
   const [tilePreset, setTilePreset] = useState<TilePreset>("2x4");
+  const [tileUnit, setTileUnit] = useState<TileUnit>("ft");
   const [customTileLength, setCustomTileLength] = useState("");
   const [customTileWidth, setCustomTileWidth] = useState("");
 
@@ -195,14 +173,19 @@ const TilesCalculator = () => {
 
   const inputDigit = (digit: string) => {
     setCalculatorError("");
+    const normalizedDigit = digit === "," ? "." : digit;
     if (replaceDisplay) {
-      setDisplay(digit === "." ? "0." : digit);
+      setDisplay(normalizedDigit === "." ? "0." : normalizedDigit);
       setReplaceDisplay(false);
       return;
     }
-    if (digit === "." && display.includes(".")) return;
+    if (normalizedDigit === "." && display.includes(".")) return;
     if (display.length >= 16) return;
-    setDisplay(display === "0" && digit !== "." ? digit : display + digit);
+    setDisplay(
+      display === "0" && normalizedDigit !== "."
+        ? normalizedDigit
+        : display + normalizedDigit,
+    );
   };
 
   const chooseOperator = (operator: Operator) => {
@@ -293,7 +276,7 @@ const TilesCalculator = () => {
       ) {
         return;
       }
-      if (/^[0-9.]$/.test(event.key)) {
+      if (/^[0-9.,]$/.test(event.key)) {
         event.preventDefault();
         inputDigit(event.key);
       } else if (["+", "-"].includes(event.key)) {
@@ -336,7 +319,10 @@ const TilesCalculator = () => {
     ) {
       return null;
     }
-    return calculateArea(toFeet(length, buildingUnit), toFeet(width, buildingUnit));
+    return calculateArea(
+      toFeet(length, buildingUnit),
+      toFeet(width, buildingUnit),
+    );
   }, [buildingLength, buildingUnit, buildingWidth]);
 
   const calculateBuildingMeasurement = () => {
@@ -362,7 +348,7 @@ const TilesCalculator = () => {
     const [tileLength, tileWidth] =
       tilePreset === "custom"
         ? [Number(customTileLength), Number(customTileWidth)]
-        : TILE_PRESETS[tilePreset];
+        : TILE_PRESETS[tileUnit][tilePreset];
     if (
       !buildingLength ||
       !buildingWidth ||
@@ -380,14 +366,15 @@ const TilesCalculator = () => {
     return calculateTileEstimate(
       toFeet(roomLength, buildingUnit),
       toFeet(roomWidth, buildingUnit),
-      tileLength,
-      tileWidth,
+      toFeet(tileLength, tileUnit),
+      toFeet(tileWidth, tileUnit),
     );
   }, [
     buildingLength,
     buildingWidth,
     buildingUnit,
     tilePreset,
+    tileUnit,
     customTileLength,
     customTileWidth,
   ]);
@@ -520,7 +507,8 @@ const TilesCalculator = () => {
                 <button className="key" key={digit} onClick={() => inputDigit(digit)}>{digit}</button>
               ))}
               <button className="key key-operator" onClick={() => chooseOperator("+")}>+</button>
-              <button className="key key-zero" onClick={() => inputDigit("0")}>0</button>
+              <button className="key" onClick={() => inputDigit("0")}>0</button>
+              <button className="key" aria-label="Comma decimal separator" onClick={() => inputDigit(",")}>,</button>
               <button className="key" onClick={() => inputDigit(".")}>.</button>
               <button className="key key-equals" onClick={calculateResult}>=</button>
             </div>
@@ -584,21 +572,12 @@ const TilesCalculator = () => {
           <article className="panel measure-panel">
             <SectionHeading
               id="building-title"
-              eyebrow="ROOM MEASUREMENT"
-              title="Building Measurement"
-              description="Enter both dimensions, choose their shared unit, then calculate the area in square feet."
+              eyebrow="ROOMS MEASUREMENT"
+              title="Rooms Measurement"
+              description="Enter both dimensions in feet, then calculate the area in square feet."
               icon={<Ruler size={19} />}
             />
             <div className="measure-form">
-              <UnitSelect
-                label="Measurement unit (both dimensions)"
-                value={buildingUnit}
-                onChange={(unit) => {
-                  setBuildingUnit(unit);
-                  setCalculatedBuildingArea(null);
-                  setBuildingError("");
-                }}
-              />
               <NumberField
                 id="building-length"
                 label="Length"
@@ -649,7 +628,7 @@ const TilesCalculator = () => {
               <div className="result-symbol"><Ruler size={20} /></div>
               <div className="area-result-copy">
                 <span>CALCULATED FLOOR AREA</span>
-                <strong>{calculatedBuildingArea !== null ? `${formatArea(calculatedBuildingArea)} sq.ft` : "Enter length & width, then calculate"}</strong>
+                <strong>{calculatedBuildingArea !== null ? `${formatArea(calculatedBuildingArea)} sq.ft` : ""}</strong>
               </div>
               <div className="area-formula">LENGTH <ArrowDown size={13} /> AREA <ArrowDown size={13} /> SQ.FT</div>
             </button>
@@ -673,48 +652,80 @@ const TilesCalculator = () => {
 
             <div className="linked-room">
               <div className="linked-room-copy">
-                <span>LINKED ROOM DIMENSIONS</span>
+                {/* <span>LINKED ROOM DIMENSIONS</span>
                 <strong>
                   {buildingLength && buildingWidth
                     ? `${buildingLength} × ${buildingWidth} ${buildingUnit}`
                     : "Add room dimensions"}
                 </strong>
                 <small>
-                  {buildingArea !== null ? `${formatArea(buildingArea)} sq.ft` : "Enter length and width in Building Measurement"}
-                </small>
+                  {buildingArea !== null
+                    ? `${formatArea(buildingArea)} sq.ft`
+                    : "Enter length and width in Rooms Measurement"}
+                </small> */}
               </div>
               <button
                 className="button button-quiet"
                 type="button"
                 onClick={() => selectSection("building")}
               >
-                Edit dimensions
+                Edit Rooms
               </button>
             </div>
 
             <div className="tile-choice">
               <div className="subsection-title"><span className="step-number">01</span> Choose tile size</div>
-              <label className="field tile-size-select" htmlFor="tile-size">
-                <span className="field-label">Tile dimensions</span>
-                <select
-                  id="tile-size"
-                  value={tilePreset}
-                  onChange={(event) => setTilePreset(event.target.value as TilePreset)}
-                >
-                  <option value="2x4">2 × 4 ft</option>
-                  <option value="2x2">2 × 2 ft</option>
-                  <option value="1x2">1 × 2 ft</option>
-                  <option value="1x1">1 × 1 ft</option>
-                  <option value="custom">Custom dimensions</option>
-                </select>
-              </label>
+              <div className="tile-choice-controls">
+                <label className="field tile-size-select" htmlFor="tile-size">
+                  <span className="field-label">Tile size</span>
+                  <select
+                    id="tile-size"
+                    value={tilePreset}
+                    onChange={(event) => {
+                      const preset = event.target.value as TilePreset;
+                      setTilePreset(preset);
+                      if (preset === "custom") setTileUnit("ft");
+                    }}
+                  >
+                    <option value="custom">Custom dimensions</option>
+                    {tileUnit === "ft" ? (
+                      <>
+                        <option value="2x2">2 × 2 ft</option>
+                        <option value="2x4">2 × 4 ft</option>
+                        <option value="2x5">2 × 5 ft</option>
+                      </>
+                    ) : (
+                      <>
+                        <option value="2x2">600 × 600 mm</option>
+                        <option value="2x4">600 × 1200 mm</option>
+                        <option value="2x5">600 × 1500 mm</option>
+                      </>
+                    )}
+                  </select>
+                </label>
+                <label className="field tile-unit-select" htmlFor="tile-unit">
+                  <span className="field-label">Unit</span>
+                  <select
+                    id="tile-unit"
+                    value={tileUnit}
+                    onChange={(event) => {
+                      setTileUnit(event.target.value as TileUnit);
+                    }}
+                  >
+                    <option value="ft">Feet (ft)</option>
+                    <option value="mm">Millimetres (mm)</option>
+                  </select>
+                </label>
+              </div>
               {tilePreset === "custom" ? (
                 <div className="custom-tile-inputs">
-                  <NumberField id="custom-tile-length" label="Tile length" value={customTileLength} onChange={setCustomTileLength} unit="ft" />
-                  <NumberField id="custom-tile-width" label="Tile width" value={customTileWidth} onChange={setCustomTileWidth} unit="ft" />
+                  <NumberField id="custom-tile-length" label="Tile length" value={customTileLength} onChange={setCustomTileLength} unit={tileUnit} />
+                  <NumberField id="custom-tile-width" label="Tile width" value={customTileWidth} onChange={setCustomTileWidth} unit={tileUnit} />
                 </div>
               ) : (
-                <div className="preset-summary"><Grid2X2 size={15} /> Tile dimensions are in feet</div>
+                <div className="preset-summary">
+                  <Grid2X2 size={15} /> Tile dimensions are in {tileUnit === "ft" ? "feet" : "millimetres"}
+                </div>
               )}
             </div>
 
@@ -727,26 +738,18 @@ const TilesCalculator = () => {
                 <span className="estimate-tag"><span /> ESTIMATE</span>
               </div>
               <div className="estimate-cards">
-                <div className="estimate-card">
-                  <span>TOTAL ROOM AREA</span>
-                  <strong>{tileEstimate ? <>{formatArea(tileEstimate.roomArea)} <small>sq.ft</small></> : "—"}</strong>
-                </div>
-                <div className="estimate-card">
-                  <span>INDIVIDUAL TILE AREA</span>
-                  <strong>{tileEstimate ? <>{formatArea(tileEstimate.tileArea)} <small>sq.ft</small></> : "—"}</strong>
-                </div>
                 <div className="estimate-card estimate-card-primary">
                   <span>REQUIRED PIECES</span>
                   <strong>{tileEstimate ? <>{tileEstimate.requiredTiles} <small>tiles</small></> : "—"}</strong>
                   <em>Rounded up to whole tiles</em>
                 </div>
-                <div className="estimate-card estimate-card-waste">
-                  <span>WITH 5% WASTAGE</span>
-                  <strong>{tileEstimate ? <>{tileEstimate.tilesWith5PercentWastage} <small>tiles</small></> : "—"}</strong>
+                <div className="estimate-card">
+                  <span>TOTAL ROOM AREA</span>
+                  <strong>{tileEstimate ? <>{formatArea(tileEstimate.roomArea)} <small>sq.ft</small></> : "—"}</strong>
                 </div>
-                <div className="estimate-card estimate-card-waste">
-                  <span>WITH 10% WASTAGE</span>
-                  <strong>{tileEstimate ? <>{tileEstimate.tilesWith10PercentWastage} <small>tiles</small></> : "—"}</strong>
+                <div className="estimate-card">
+                  <span>ONE TILE AREA</span>
+                  <strong>{tileEstimate ? <>{formatArea(tileEstimate.tileArea)} <small>sq.ft</small></> : "—"}</strong>
                 </div>
               </div>
               <p className="estimate-disclaimer">

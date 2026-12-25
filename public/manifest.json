@@ -1,7 +1,7 @@
 {
   "id": "com.murali.tilecalculator",
   "name": "Tile Calculator",
-  "short_name": "Tile Calc",
+  "short_name": "Tile Calculator",
   "description": "A mobile-friendly tile and construction calculator.",
   "lang": "en",
   "dir": "ltr",
@@ -13,6 +13,12 @@
   "theme_color": "#2563eb",
   "prefer_related_applications": false,
   "icons": [
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/icons/icon-192.png",
       "sizes": "192x192",
